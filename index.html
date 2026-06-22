@@ -1,0 +1,189 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DANI OFICIAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        web: '#2563eb',
+                        youtube: '#FF0000',
+                        whatsapp: '#25D366',
+                        darkblue: '#050a18',
+                        linegrid: '#101b35',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .link-button {
+                @apply w-full flex items-center justify-center gap-4 px-6 py-4 rounded-xl text-white font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 ease-in-out;
+            }
+            .icon {
+                @apply text-2xl;
+            }
+            .photo-frame {
+                @apply w-40 h-40 rounded-full object-cover border-4 border-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.6)] mx-auto;
+            }
+            /* Fondo azul negro con rejilla */
+            .bg-hacker {
+                background-color: #050a18;
+                background-image: 
+                    linear-gradient(#101b35 1px, transparent 1px),
+                    linear-gradient(90deg, #101b35 1px, transparent 1px);
+                background-size: 30px 30px;
+                position: relative;
+                overflow: hidden;
+            }
+            #particles {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+            }
+            .content {
+                position: relative;
+                z-index: 2;
+            }
+        }
+    </style>
+</head>
+<body class="bg-hacker min-h-screen flex flex-col items-center justify-center p-6 font-inter">
+
+    <canvas id="particles"></canvas>
+
+    <div class="content w-full max-w-md bg-[#0a1229]/85 backdrop-blur-sm rounded-2xl shadow-[0_0_40px_rgba(34,211,238,0.3)] p-8 space-y-8 border border-cyan-700/40">
+
+        <!-- Tu imagen -->
+        <div class="text-center">
+            <img 
+                src="https://i.postimg.cc/bwL39jkH/file-00000000f50c720cb637475a4428f65e.png" 
+                alt="THE DANI OFICIAL" 
+                class="photo-frame"
+            >
+        </div>
+
+        <!-- Título exacto -->
+        <div class="text-center">
+            <h1 class="text-4xl font-black text-cyan-300 tracking-wider drop-shadow-[0_0_8px_rgba(34,211,238,0.7)]">𝙏𝙃𝙀 𝘿𝘼𝙉𝙄 𝙊𝙁𝙄𝘾𝙄𝘼𝙇</h1>
+        </div>
+
+        <!-- Botones con TUS enlaces -->
+        <div class="flex flex-col gap-5">
+            <a href="https://kikdaniel351-pixel.github.io/archivosffmaxx/" target="_blank" class="link-button bg-web hover:bg-web/90 shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+                <i class="fa fa-globe icon"></i>
+                Mi página web
+            </a>
+
+            <a href="https://youtube.com/@thedanioficial1?si=ShgVz_kZWE6DRKOz" target="_blank" class="link-button bg-youtube hover:bg-youtube/90 shadow-[0_0_20px_rgba(255,0,0,0.4)]">
+                <i class="fa fa-youtube-play icon"></i>
+                YouTube
+            </a>
+
+            <a href="https://whatsapp.com/channel/0029Vb7yuH3EQIag0NpTa33t" target="_blank" class="link-button bg-whatsapp hover:bg-whatsapp/90 shadow-[0_0_20px_rgba(37,211,102,0.4)]">
+                <i class="fa fa-whatsapp icon"></i>
+                WhatsApp
+            </a>
+        </div>
+
+        <div class="text-center text-sm text-cyan-400/70 pt-2">
+            © 2026 - THE DANI OFICIAL
+        </div>
+
+    </div>
+
+    <!-- Animación: partículas con líneas conectadas -->
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxDistance = 150;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.7;
+                this.speedY = (Math.random() - 0.5) * 0.7;
+                this.color = `rgba(34, 211, 238, ${Math.random() * 0.5 + 0.3})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particles = [];
+            for (let i = 0; i < 90; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawLines() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < maxDistance) {
+                        const opacity = 1 - (distance / maxDistance);
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${opacity * 0.35})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            drawLines();
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+    </script>
+
+</body>
+</html>
